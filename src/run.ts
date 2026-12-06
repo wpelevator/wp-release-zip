@@ -1,11 +1,7 @@
 import { isAbsolute } from 'node:path';
 import { setOutput } from '@actions/core';
-import {
-	GitHubActionsWriter,
-	Logger,
-	execute,
-	logError,
-} from '@wpelevator/wp-release';
+import { GitHubActionsWriter, Logger, execute } from '@wpelevator/wp-release';
+import { logError } from '@wpelevator/wp-release/internal';
 import { getZipArgs, exportSigningKey } from './inputs.ts';
 
 const logger = new Logger( { writer: new GitHubActionsWriter() } );
